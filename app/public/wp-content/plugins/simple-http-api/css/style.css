@@ -1,0 +1,113 @@
+.simple-http-api-widget {
+    max-width: 600px;
+    margin: 20px 0;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+.simple-http-api-widget h3 {
+    margin-top: 0;
+    color: #333;
+    border-bottom: 2px solid #0073aa;
+    padding-bottom: 10px;
+}
+
+.simple-http-api-widget h4 {
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.simple-http-api-widget form {
+    background: #fff;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.simple-http-api-widget form p {
+    margin-bottom: 15px;
+}
+
+.simple-http-api-widget label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.simple-http-api-widget input[type="text"],
+.simple-http-api-widget input[type="email"],
+.simple-http-api-widget textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+.simple-http-api-widget textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.simple-http-api-widget .button {
+    background-color: #0073aa;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+.simple-http-api-widget .button:hover {
+    background-color: #005a87;
+}
+
+.simple-http-api-widget .button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+#frontend-response {
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 5px;
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Admin page specific styles */
+.simple-http-api-admin .card {
+    margin-top: 20px;
+}
+
+.simple-http-api-admin pre {
+    background: #f1f1f1;
+    padding: 10px;
+    border-radius: 4px;
+    overflow-x: auto;
+    max-height: 300px;
+}
+
+.simple-http-api-admin details {
+    margin-top: 10px;
+}
+
+.simple-http-api-admin summary {
+    cursor: pointer;
+    font-weight: bold;
+    padding: 5px 0;
+}
+
+.simple-http-api-admin summary:hover {
+    color: #0073aa;
+}

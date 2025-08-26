@@ -1,0 +1,75 @@
+# WordPress Core Files
+app/public/wp-admin/
+app/public/wp-includes/
+app/public/wp-*.php
+app/public/index.php
+app/public/xmlrpc.php
+app/public/.htaccess
+app/public/license.txt
+app/public/readme.html
+
+# WordPress Configuration
+app/public/wp-config.php
+app/public/wp-config-sample.php
+
+# WordPress Content (keep custom themes and plugins)
+app/public/wp-content/uploads/
+app/public/wp-content/upgrade/
+app/public/wp-content/languages/
+app/public/wp-content/cache/
+app/public/wp-content/backup-db/
+app/public/wp-content/advanced-cache.php
+app/public/wp-content/wp-cache-config.php
+
+# Local Development Environment
+logs/
+conf/mysql/data/
+conf/nginx/logs/
+conf/php/logs/
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Dependency directories
+node_modules/
+vendor/
+
+# Log files
+*.log
+error_log
+access_log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Environment files
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Backup files
+*.bak
+*.backup
+*.sql
+*.tar.gz
+*.zip
+
+# Custom development files
+local-xdebuginfo.php
