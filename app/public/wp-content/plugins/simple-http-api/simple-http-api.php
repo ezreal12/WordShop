@@ -19,13 +19,24 @@ define('SIMPLE_HTTP_API_VERSION', '1.0.0');
 define('SIMPLE_HTTP_API_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('SIMPLE_HTTP_API_PLUGIN_URL', plugin_dir_url(__FILE__));
 
+// Include required files
+require_once SIMPLE_HTTP_API_PLUGIN_DIR . 'includes/class-llm-api-handler.php';
+
 class SimpleHttpApiPlugin {
     
+    private $llm_handler;
+    
     public function __construct() {
+        $this->llm_handler = new SimpleHttpApiLLMHandler();
+        
         add_action('init', array($this, 'init'));
         add_action('admin_menu', array($this, 'add_admin_menu'));
         add_action('wp_ajax_fetch_api_data', array($this, 'fetch_api_data'));
         add_action('wp_ajax_send_api_data', array($this, 'send_api_data'));
+        add_action('wp_ajax_llm_health_check', array($this->llm_handler, 'llm_health_check'));
+        add_action('wp_ajax_llm_register', array($this->llm_handler, 'llm_register'));
+        add_action('wp_ajax_llm_login', array($this->llm_handler, 'llm_login'));
+        add_action('wp_ajax_llm_chat', array($this->llm_handler, 'llm_chat'));
         add_action('wp_enqueue_scripts', array($this, 'enqueue_scripts'));
         add_action('admin_enqueue_scripts', array($this, 'admin_enqueue_scripts'));
         add_shortcode('simple_http_api', array($this, 'shortcode_display'));
@@ -95,6 +106,73 @@ class SimpleHttpApiPlugin {
                 <p>This demonstrates GET requests to external APIs.</p>
                 <button id="fetch-data" class="button button-primary">Fetch Sample Data</button>
                 <div id="api-response" style="margin-top: 20px;"></div>
+            </div>
+            
+            <div class="card" style="margin-top: 20px;">
+                <h2>LLM Router API Integration Test</h2>
+                <p>Test integration with LLM Router Server (localhost:8080)</p>
+                <div id="llm-test-container">
+                    
+                    <!-- Step 1: Health Check -->
+                    <div class="llm-step">
+                        <h3>Step 1: Health Check</h3>
+                        <button id="llm-health-check" class="button button-secondary">Check Server Health</button>
+                    </div>
+                    
+                    <!-- Step 2: Registration -->
+                    <div class="llm-step" style="margin-top: 20px;">
+                        <h3>Step 2: User Registration</h3>
+                        <table class="form-table">
+                            <tr>
+                                <th scope="row"><label for="reg-email">Email</label></th>
+                                <td><input type="email" id="reg-email" class="regular-text" placeholder="user@example.com" /></td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><label for="reg-username">Username</label></th>
+                                <td><input type="text" id="reg-username" class="regular-text" placeholder="testuser" /></td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><label for="reg-password">Password</label></th>
+                                <td><input type="password" id="reg-password" class="regular-text" placeholder="password123" /></td>
+                            </tr>
+                        </table>
+                        <button id="llm-register" class="button button-secondary" disabled>Register User</button>
+                    </div>
+                    
+                    <!-- Step 3: Login -->
+                    <div class="llm-step" style="margin-top: 20px;">
+                        <h3>Step 3: User Login</h3>
+                        <table class="form-table">
+                            <tr>
+                                <th scope="row"><label for="login-username">Username</label></th>
+                                <td><input type="text" id="login-username" class="regular-text" placeholder="testuser" /></td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><label for="login-password">Password</label></th>
+                                <td><input type="password" id="login-password" class="regular-text" placeholder="password123" /></td>
+                            </tr>
+                        </table>
+                        <button id="llm-login-test" class="button button-secondary" disabled>Login</button>
+                    </div>
+                    
+                    <!-- Step 4: Chat -->
+                    <div class="llm-step" style="margin-top: 20px;">
+                        <h3>Step 4: Chat Test</h3>
+                        <table class="form-table">
+                            <tr>
+                                <th scope="row"><label for="chat-message">Message</label></th>
+                                <td>
+                                    <textarea id="chat-message" rows="3" cols="50" placeholder="Hello, how are you?"></textarea>
+                                    <p class="description">Enter your message to send to the AI assistant</p>
+                                </td>
+                            </tr>
+                        </table>
+                        <button id="llm-chat-test" class="button button-primary" disabled>Send Chat Message</button>
+                    </div>
+                    
+                    <div id="llm-progress" style="margin: 20px 0;"></div>
+                    <div id="llm-results" style="margin-top: 20px;"></div>
+                </div>
             </div>
             
             <div class="card" style="margin-top: 20px;">
@@ -212,6 +290,7 @@ class SimpleHttpApiPlugin {
             wp_send_json_error('API returned error code: ' . $response_code);
         }
     }
+    
     
     public function shortcode_display($atts) {
         $atts = shortcode_atts(array(
